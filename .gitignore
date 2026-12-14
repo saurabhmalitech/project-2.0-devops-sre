@@ -1,0 +1,9 @@
+_pycache_/
+*.pyc
+
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+
+venv/
+*.log

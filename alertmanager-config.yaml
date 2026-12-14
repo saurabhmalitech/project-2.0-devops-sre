@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+
+metadata:
+  name: sre-demo-alert-monitoring
+  namespace: default
+  labels:
+    release: monitoring
+
+spec:
+  route:
+    groupBy: ['alertname']
+    groupWait: 10s
+    groupInterval: 1m
+    repeatInterval: 1h
+    receiver: 'chat-webhook'
+
+  receivers:
+  - name: 'chat-webhook'
+    slackConfigs:
+    - apiURL:
+        name: alertmanager-webhook
+        key: url
+      sendResolved: true
+      title: '[{{ .Status | toUpper }}] {{ .CommonAnnotations.summary }}'
+      text: '{{ .CommonAnnotations.description }}' 
